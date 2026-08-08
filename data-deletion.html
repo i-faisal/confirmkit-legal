@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConfirmKit — Data Deletion</title>
+<meta name="description" content="How to have data held by the ConfirmKit Shopify app deleted.">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1a1d21; --muted: #5c6670;
+    --rule: #e3e6e9; --accent: #0b6b3a; --code-bg: #f4f6f8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171a; --fg: #e6e9ec; --muted: #9aa4ae;
+      --rule: #2a2f35; --accent: #4ade80; --code-bg: #1e2329;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .4rem; letter-spacing: -.02em; }
+  h2 { font-size: 1.15rem; margin: 2.5rem 0 .75rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+  .updated { color: var(--muted); font-size: .9rem; margin: 0 0 2rem; }
+  p, li { margin: 0 0 1rem; }
+  ul, ol { padding-left: 1.35rem; }
+  a { color: var(--accent); }
+  code {
+    background: var(--code-bg); padding: .12em .4em; border-radius: 4px; font-size: .88em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  footer { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>ConfirmKit — Data Deletion</h1>
+<p class="updated"><strong>Last updated:</strong> 7 August 2026</p>
+
+<p>ConfirmKit is a Shopify app that confirms Cash-on-Delivery orders over WhatsApp. It holds
+very little: a customer’s <strong>name and phone number</strong>, plus the order number, total
+and Shopify order ID. Names and phone numbers are encrypted at rest. Full detail is in the
+<a href="./">privacy policy</a>.</p>
+
+<h2>If you are a shopper</h2>
+<p>Contact the <strong>merchant you ordered from</strong>. Under data protection law they are
+the controller of your data and ConfirmKit only processes it on their behalf, so your request
+must go through them. They can erase your records immediately.</p>
+<p>If you cannot reach the merchant, email
+<a href="mailto:immadf@gmail.com">immadf@gmail.com</a> with the store name and your order
+number and we will help you reach them.</p>
+
+<h2>If you are a merchant</h2>
+<p>You have four ways to delete data, all of them permanent — records are erased, not
+anonymised and kept:</p>
+<ol>
+<li><strong>Uninstall the app.</strong> Shopify sends us a <code>shop/redact</code> request 48
+hours later, and we delete every order record, your settings (including your encrypted
+WhatsApp access token) and your access logs.</li>
+<li><strong>Request erasure for one customer</strong> from your Shopify admin. Shopify sends
+a <code>customers/redact</code> request and we permanently delete that customer’s records.</li>
+<li><strong>Lower the retention window</strong> in the app’s Settings. Anything older than the
+new window is deleted the next time you open the dashboard.</li>
+<li><strong>Email us</strong> at <a href="mailto:immadf@gmail.com">immadf@gmail.com</a> from
+the address associated with your store, and we will action it manually.</li>
+</ol>
+<p>Order records are in any case deleted automatically <strong>90 days after creation</strong>
+by default, without you doing anything.</p>
+
+<h2>What is deleted</h2>
+<ul>
+<li>Customer name and phone number</li>
+<li>Order number, total, currency, Shopify order ID and confirmation status</li>
+<li>Your WhatsApp phone number ID and access token</li>
+<li>Your app settings</li>
+</ul>
+<p>Our access log records <em>that</em> data was accessed — shop, action, record count,
+timestamp — but contains no personal data, so there is nothing identifying left behind after
+deletion.</p>
+
+<h2>Response time</h2>
+<p>Automated deletions (uninstall, customer redaction, retention) happen without delay.
+Requests sent by email are actioned within <strong>30 days</strong>, and normally far sooner.</p>
+
+<footer>
+Questions: <a href="mailto:immadf@gmail.com">immadf@gmail.com</a> ·
+<a href="./">Privacy policy</a>
+</footer>
+
+</div>
+</body>
+</html>
