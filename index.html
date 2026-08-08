@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConfirmKit — Privacy Policy</title>
+<meta name="description" content="What personal data the ConfirmKit Shopify app processes on behalf of merchants, why, and for how long.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1d21;
+    --muted: #5c6670;
+    --rule: #e3e6e9;
+    --accent: #0b6b3a;
+    --code-bg: #f4f6f8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171a;
+      --fg: #e6e9ec;
+      --muted: #9aa4ae;
+      --rule: #2a2f35;
+      --accent: #4ade80;
+      --code-bg: #1e2329;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .4rem; letter-spacing: -.02em; }
+  h2 {
+    font-size: 1.15rem; margin: 2.75rem 0 .75rem;
+    padding-top: 1.25rem; border-top: 1px solid var(--rule);
+  }
+  .updated { color: var(--muted); font-size: .9rem; margin: 0 0 2rem; }
+  p, li { margin: 0 0 1rem; }
+  ul, ol { padding-left: 1.35rem; }
+  a { color: var(--accent); }
+  code {
+    background: var(--code-bg); padding: .12em .4em;
+    border-radius: 4px; font-size: .88em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  blockquote {
+    margin: 1.5rem 0; padding: .85rem 1.1rem;
+    border-left: 3px solid var(--accent); background: var(--code-bg);
+    border-radius: 0 6px 6px 0;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  .scroll { overflow-x: auto; margin: 0 0 1.25rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; padding: .6rem .7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 600; white-space: nowrap; }
+  footer { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>ConfirmKit — Privacy Policy</h1>
+<p class="updated"><strong>Last updated:</strong> 7 August 2026</p>
+
+<p>This policy explains what personal data ConfirmKit (“the app”) processes on behalf of
+Shopify merchants who install it, why, and for how long. It is written to satisfy Shopify’s
+protected customer data requirements and to be given to merchants before they install.</p>
+
+<blockquote>
+<p>Merchants: you are the <strong>data controller</strong> for your customers’ data.
+ConfirmKit is your <strong>data processor</strong>. A data processing agreement covering the
+contractual terms is provided to merchants on installation.</p>
+</blockquote>
+
+<h2>1. What we process</h2>
+<p>When a merchant installs ConfirmKit and a Cash-on-Delivery order is placed, Shopify sends
+us the order via the <code>orders/create</code> webhook. From it we store <strong>only</strong>:</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>Field</th><th>Purpose</th><th>Protected?</th></tr></thead>
+<tbody>
+<tr><td>Customer first + last name</td><td>Personalising the confirmation message</td><td>Yes</td></tr>
+<tr><td>Phone number (shipping, else customer, else billing)</td><td>Sending the WhatsApp message</td><td>Yes</td></tr>
+<tr><td>Order name (e.g. <code>#1042</code>)</td><td>Identifying the order to the customer and merchant</td><td>No</td></tr>
+<tr><td>Order total and currency</td><td>Stating the amount due on delivery</td><td>No</td></tr>
+<tr><td>Shopify order ID</td><td>Linking back to the order and applying tags</td><td>No</td></tr>
+<tr><td>Payment gateway names</td><td>Detecting whether the order is Cash on Delivery</td><td>No</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>We do <strong>not</strong> store email addresses, street addresses, line items, IP
+addresses, payment details, or customer browsing behaviour. The rest of the webhook payload
+is discarded in memory and never written to disk.</p>
+
+<p>We also store, per merchant shop: the merchant’s own WhatsApp Cloud API phone number ID
+and access token, their template preferences, and their app settings.</p>
+
+<h2>2. Why we process it</h2>
+<p>Solely to deliver the app’s function to the merchant:</p>
+<ol>
+<li>Send the customer a WhatsApp message asking them to confirm or cancel their
+Cash-on-Delivery order.</li>
+<li>Record their reply and tag the order in Shopify so the merchant knows whether to ship.</li>
+<li>Show the merchant a dashboard of pending and resolved orders.</li>
+</ol>
+<p>We do <strong>not</strong> use personal data for advertising, profiling, model training,
+analytics about individuals, or any purpose beyond the above. We never sell personal data.</p>
+
+<h2>3. Who else receives it</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Recipient</th><th>What they receive</th><th>Why</th></tr></thead>
+<tbody>
+<tr>
+  <td><strong>Meta Platforms, Inc.</strong><br>(WhatsApp Cloud API)</td>
+  <td>Customer phone number, first name, order name, order total</td>
+  <td>Delivering the WhatsApp message. Sent using the <strong>merchant’s own</strong> Meta
+  account and credentials — the merchant is in a direct relationship with Meta and subject
+  to Meta’s terms</td>
+</tr>
+<tr>
+  <td><strong>Our hosting provider</strong></td>
+  <td>Encrypted database contents</td>
+  <td>Running the app</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>There are no other subprocessors. We do not use third-party analytics or advertising SDKs.</p>
+<p>If a merchant has not connected WhatsApp, <strong>no data leaves our systems at all</strong>
+— the app operates in manual mode using <code>wa.me</code> links opened by the merchant’s own
+browser.</p>
+
+<h2>4. How long we keep it</h2>
+<p>Order records are deleted automatically <strong>90 days after creation</strong> by default.
+Merchants can shorten or lengthen this in Settings (1–3650 days). Deletion is permanent and
+removes the customer name and phone entirely; records are not anonymised and retained.</p>
+<p>Merchant settings, including WhatsApp credentials, are kept until the merchant uninstalls
+the app.</p>
+<p>The access log (see §5) retains no personal data and is kept for operational auditing.</p>
+
+<h2>5. How we protect it</h2>
+<ul>
+<li><strong>In transit:</strong> TLS/HTTPS for all traffic to Shopify and to Meta’s Graph API.</li>
+<li><strong>At rest:</strong> customer name, phone, and the merchant’s WhatsApp access token
+are encrypted with AES-256-GCM (authenticated encryption, unique IV per value) before being
+written to the database. The encryption key is held in the application environment, never in
+the database or source control.</li>
+<li><strong>Access logging:</strong> every read or write of protected customer data is
+recorded — who, what action, how many records, when. The log itself stores no personal data.</li>
+<li><strong>Least privilege:</strong> the app requests only <code>read_orders</code> and
+<code>write_orders</code>.</li>
+<li><strong>Retention:</strong> enforced automatically, see §4.</li>
+</ul>
+<p>A detailed record of our technical and organisational measures is available to merchants
+on request.</p>
+
+<h2>6. Data subject rights</h2>
+<p>Customers should contact the <strong>merchant</strong> they ordered from; the merchant is
+the controller. Merchants can action requests through Shopify’s standard GDPR webhooks, which
+the app implements:</p>
+<ul>
+<li><code>customers/data_request</code> — we look up everything held for the named orders and
+make it available to the merchant, who delivers it to the customer. We do not transmit it to
+any third party ourselves.</li>
+<li><code>customers/redact</code> — we permanently delete the customer’s records.</li>
+<li><code>shop/redact</code> — we permanently delete all order records, settings (including
+the merchant’s encrypted WhatsApp token) and access logs for the shop. Shopify sends this 48
+hours after uninstall.</li>
+</ul>
+<p>Merchants can also force deletion of older history at any time by lowering the retention
+window in Settings.</p>
+
+<h2>7. International transfers</h2>
+<p>Data is processed in the region of our hosting provider and transmitted to Meta, which
+processes data internationally. Merchants operating under GDPR should review Meta’s transfer
+mechanisms as part of their own WhatsApp Business agreement with Meta.</p>
+
+<h2>8. Changes and contact</h2>
+<p>Material changes to this policy will be communicated to installed merchants before taking
+effect.</p>
+<p><strong>Contact:</strong> <a href="mailto:immadf@gmail.com">immadf@gmail.com</a></p>
+
+<footer>
+ConfirmKit — Cash-on-Delivery order confirmation for Shopify, using the official WhatsApp
+Cloud API.
+</footer>
+
+</div>
+</body>
+</html>
